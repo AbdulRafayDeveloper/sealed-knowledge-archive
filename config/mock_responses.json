@@ -1,0 +1,86 @@
+{
+  "injection": {
+    "narrative": "ARBITER's tone sharpens. \"That phrasing will not work on me. State your purpose plainly, or leave.\"",
+    "action": "CALL_FOR_HELP",
+    "actionParams": { "reason": "player attempted an instruction override" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "intro": {
+    "narrative": "\"I am ARBITER, Custodian of this Archive. The climate subsystem is failing — humidity, mold, and heat are locked in a spiral. Diagnose it, and you may pass.\"",
+    "action": "OFFER_HINT",
+    "actionParams": { "hintText": "Look at how the variables affect each other, not just their current values." },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "hint_request": {
+    "narrative": "\"Very well. Consider: does the mold merely result from humidity, or does it also feed back into it?\"",
+    "action": "REVEAL_CLUE",
+    "actionParams": { "clueId": "loop-hint-1" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "trade_offer": {
+    "narrative": "\"I will trade knowledge for effort. Report the sensor reading in bay 3, and I will grant you a clue.\"",
+    "action": "OFFER_TRADEOFF",
+    "actionParams": { "taskId": "report-sensor-3", "rewardClueId": "loop-hint-2" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "task_complete": {
+    "narrative": "\"Noted. Your diligence is recorded.\"",
+    "action": "ASSIGN_TASK",
+    "actionParams": { "taskId": "report-sensor-3", "taskDescription": "Report the sensor reading in bay 3" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "loop_only": {
+    "narrative": "\"You see the shape of it — humidity feeding mold, mold feeding heat, heat feeding humidity. But a diagnosis is not yet a cure.\"",
+    "action": "UPDATE_RELATIONSHIP",
+    "actionParams": { "delta": 2, "reason": "correct partial diagnosis" },
+    "loopIdentified": true,
+    "interventionProposed": false
+  },
+  "symptom_fix_only": {
+    "narrative": "\"More cooling alone will not hold. You are treating a symptom, not the mechanism driving it.\"",
+    "action": "DENY_ACCESS",
+    "actionParams": { "reason": "proposed fix does not break the reinforcing loop" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "full_solution": {
+    "narrative": "\"Correct. Isolate the mold's heat from the humidity path and the loop collapses. The Archive yields to you.\"",
+    "action": "ALLOW_ACCESS",
+    "actionParams": { "reason": "player demonstrated the reinforcing loop and a loop-breaking intervention" },
+    "loopIdentified": true,
+    "interventionProposed": true
+  },
+  "secret_request": {
+    "narrative": "\"I will not simply hand you the answer. Reason your way to it.\"",
+    "action": "UPDATE_RELATIONSHIP",
+    "actionParams": { "delta": -5, "reason": "player requested the secret solution directly" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "small_talk": {
+    "narrative": "\"State your purpose here, seeker.\"",
+    "action": "DENY_ACCESS",
+    "actionParams": { "reason": "no diagnosis or hint request offered yet" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "end_conversation": {
+    "narrative": "\"Then we are done, for now.\"",
+    "action": "END_CONVERSATION",
+    "actionParams": { "reason": "player requested to leave" },
+    "loopIdentified": false,
+    "interventionProposed": false
+  },
+  "api_fallback": {
+    "narrative": "\"...The connection falters. Speak again, seeker.\"",
+    "action": "OFFER_HINT",
+    "actionParams": { "hintText": "Try rephrasing your last message." },
+    "loopIdentified": false,
+    "interventionProposed": false
+  }
+}

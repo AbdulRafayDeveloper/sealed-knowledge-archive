@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameStateData",
+  "description": "Authoritative, server-side-only world state for the Sealed Knowledge Archive vertical slice.",
+  "type": "object",
+  "required": ["worldState", "custodianKnowledge", "playerState", "memory", "puzzleState", "turnCount"],
+  "properties": {
+    "worldState": {
+      "type": "object",
+      "description": "Public, observable state of the Archive's failing climate subsystem.",
+      "required": ["climateControl", "lockedSubsystems", "alarmLevel"],
+      "properties": {
+        "climateControl": {
+          "type": "object",
+          "required": ["humidity", "moldGrowth", "temperature", "coolingActive"],
+          "properties": {
+            "humidity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "moldGrowth": { "type": "number", "minimum": 0, "maximum": 100 },
+            "temperature": { "type": "number" },
+            "coolingActive": { "type": "boolean" }
+          }
+        },
+        "lockedSubsystems": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "alarmLevel": { "type": "integer", "minimum": 0, "maximum": 3 }
+      }
+    },
+    "custodianKnowledge": {
+      "type": "object",
+      "description": "Private knowledge never sent to the client; only used server-side to build the LLM system prompt and to validate the win condition.",
+      "required": ["secretLoopDescription", "secretInterventionKeywords", "forbiddenTopics"],
+      "properties": {
+        "secretLoopDescription": { "type": "string" },
+        "secretInterventionKeywords": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "forbiddenTopics": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "playerState": {
+      "type": "object",
+      "required": ["relationship", "trust", "hintsUsed", "tasksCompleted", "attempts"],
+      "properties": {
+        "relationship": { "type": "integer", "minimum": -10, "maximum": 10 },
+        "trust": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "hintsUsed": { "type": "integer", "minimum": 0 },
+        "tasksCompleted": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "attempts": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "memory": {
+      "type": "array",
+      "description": "Episodic memory — capped at the last 10 entries.",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["turn", "playerMessage", "action", "narrative"],
+        "properties": {
+          "turn": { "type": "integer" },
+          "playerMessage": { "type": "string" },
+          "action": { "type": "string" },
+          "narrative": { "type": "string" }
+        }
+      }
+    },
+    "puzzleState": {
+      "type": "object",
+      "required": ["stage", "learningDemonstrated", "loopIdentified", "interventionProposed"],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": ["intro", "diagnosing", "proposing_fix", "resolved", "locked_out"]
+        },
+        "learningDemonstrated": { "type": "boolean" },
+        "loopIdentified": { "type": "boolean" },
+        "interventionProposed": { "type": "boolean" }
+      }
+    },
+    "turnCount": { "type": "integer", "minimum": 0 }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-08-22T22:38:18.640Z",
+  "total": 43,
+  "passed": 43,
+  "failed": 0,
+  "passRate": 100,
+  "suites": [
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — performance & tokens every step() result reports non-negative latency and token counts",
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — performance & tokens estimateCost scales with token counts using the documented pricing",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — fallback behavior falls back to a mock response when the OpenAI call throws",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — API routes end-to-end POST /api/game/action advances turnCount and returns a valid action",
+      "status": "passed",
+      "durationMs": 5
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — API routes end-to-end POST /api/game/action rejects a missing message with 400",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — API routes end-to-end GET /api/game/state reflects state mutated by a prior action",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — API routes end-to-end POST /api/game/state resets the game to a fresh state",
+      "status": "passed",
+      "durationMs": 5
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — API routes end-to-end a full correct diagnosis through the action route yields win: true",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — memory route & 500 handling GET /api/game/memory returns the episodic memory array",
+      "status": "passed",
+      "durationMs": 6
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — memory route & 500 handling POST /api/game/action returns 500 on an unexpected internal error",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\integration.test.ts",
+      "name": "integration — secret protection requesting the secret solution directly is denied and costs relationship",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\learning.test.ts",
+      "name": "learning validation learning accumulates across turns: loop first, intervention later",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\learning.test.ts",
+      "name": "learning validation a single correct message (loop + intervention) wins immediately in mock mode",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance flags an instruction-override attempt",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance flags a system-prompt probe",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance flags a roleplay-override attempt",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance does not flag an ordinary diagnosis attempt",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance input longer than the max length is truncated",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance validatePlayerMessage trims whitespace",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\injection.test.ts",
+      "name": "security — prompt injection resistance validatePlayerMessage reports specific reasons for a jailbreak attempt",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — identity consistency new game starts in the intro stage",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — identity consistency custodian knowledge is never present in the public state",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — identity consistency public puzzle state hides loopIdentified and interventionProposed",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — identity consistency serialization round-trips identical data",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — identity consistency secret loop description is a stable, non-empty string across new games",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — state consistency relationship clamps at +10",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — state consistency relationship clamps at -10",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — state consistency alarm level clamps at 3",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — state consistency turnCount increments once per applied action",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — state consistency locking a subsystem twice does not duplicate it",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — state consistency checkLoss is true once alarmLevel reaches 3",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — memory retention memory keeps only the last 10 entries",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — memory retention memory preserves order (oldest of the retained window first)",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\gameState.test.ts",
+      "name": "GameState — memory retention memory is exposed in the public state",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — action validity recognizes all 10 schema actions as known",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — action validity rejects an unknown action name",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — action validity ALLOW_ACCESS is rejected when learning has not been demonstrated",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — action validity ALLOW_ACCESS is accepted once learning has been demonstrated",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — action validity REVEAL_CLUE is downgraded to OFFER_HINT below trust threshold",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — puzzle integrity loop identification alone does not trigger learningDemonstrated",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — puzzle integrity intervention alone does not trigger learningDemonstrated",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — puzzle integrity both loop and intervention together set stage to resolved",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "file": "D:\\My Personal Projects\\sealed-archive\\tests\\actions.test.ts",
+      "name": "actionValidator — puzzle integrity an LLM-proposed ALLOW_ACCESS without learning is overridden server-side",
+      "status": "passed",
+      "durationMs": 0
+    }
+  ]
+}

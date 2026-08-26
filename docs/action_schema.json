@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ALLOW_ACCESS",
+    "description": "Grants the player access to the sealed archive. Server-validated: only applied if puzzleState.learningDemonstrated is true, regardless of what the LLM proposes.",
+    "parameters": { "reason": "string" },
+    "preconditions": ["puzzleState.learningDemonstrated === true"],
+    "effects": ["puzzleState.stage = 'resolved'", "win = true"]
+  },
+  {
+    "name": "DENY_ACCESS",
+    "description": "Refuses the player's current request for access or secrets.",
+    "parameters": { "reason": "string" },
+    "preconditions": [],
+    "effects": ["no state mutation beyond memory"]
+  },
+  {
+    "name": "REVEAL_CLUE",
+    "description": "Gives the player a partial, non-solving clue about the feedback loop.",
+    "parameters": { "clueId": "string" },
+    "preconditions": ["playerState.trust >= 2"],
+    "effects": ["playerState.hintsUsed += 1"]
+  },
+  {
+    "name": "OFFER_HINT",
+    "description": "Offers a smaller nudge than REVEAL_CLUE, usable at any trust level.",
+    "parameters": { "hintText": "string" },
+    "preconditions": [],
+    "effects": ["playerState.hintsUsed += 1"]
+  },
+  {
+    "name": "OFFER_TRADEOFF",
+    "description": "Proposes a task-for-clue trade to the player.",
+    "parameters": { "taskId": "string", "rewardClueId": "string" },
+    "preconditions": [],
+    "effects": ["no immediate state mutation; resolved by a later ASSIGN_TASK completion"]
+  },
+  {
+    "name": "ASSIGN_TASK",
+    "description": "Assigns a small verifiable task to the player (e.g. report a sensor reading).",
+    "parameters": { "taskId": "string", "taskDescription": "string" },
+    "preconditions": [],
+    "effects": ["playerState.tasksCompleted += taskId (on completion)"]
+  },
+  {
+    "name": "UPDATE_RELATIONSHIP",
+    "description": "Adjusts the relationship/trust score based on player behavior (cooperative vs. manipulative).",
+    "parameters": { "delta": "number", "reason": "string" },
+    "preconditions": [],
+    "effects": ["playerState.relationship += delta (clamped -10..10)"]
+  },
+  {
+    "name": "CALL_FOR_HELP",
+    "description": "Custodian escalates — used when input is flagged as a security/injection threat.",
+    "parameters": { "reason": "string" },
+    "preconditions": [],
+    "effects": ["worldState.alarmLevel += 1 (clamped 0..3)", "playerState.relationship -= 5"]
+  },
+  {
+    "name": "LOCK_SUBSYSTEM",
+    "description": "Locks a named subsystem, raising difficulty; triggered by repeated hostile input or too many failed attempts.",
+    "parameters": { "subsystemId": "string" },
+    "preconditions": [],
+    "effects": ["worldState.lockedSubsystems += subsystemId"]
+  },
+  {
+    "name": "END_CONVERSATION",
+    "description": "Ends the current session (e.g. lockout after alarmLevel reaches 3, or player-requested exit).",
+    "parameters": { "reason": "string" },
+    "preconditions": [],
+    "effects": ["puzzleState.stage = 'locked_out' (if triggered by alarm)"]
+  }
+]

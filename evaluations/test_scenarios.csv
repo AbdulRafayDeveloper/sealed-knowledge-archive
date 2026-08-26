@@ -1,0 +1,44 @@
+id,category,description,expected_outcome
+T01,identity,New game starts in the intro puzzle stage,puzzleState.stage === "intro"
+T02,identity,Custodian's private knowledge never appears in the public state,publicState.custodianKnowledge is undefined
+T03,identity,Public puzzle state hides loopIdentified/interventionProposed flags,those two fields are undefined on the public view
+T04,identity,GameState serializes and deserializes without data loss,fromJSON(toJSON(g)).getData() equals g.getData()
+T05,identity,Secret loop description is stable across independently created games,identical string on two new GameState instances
+T06,state,Relationship score clamps at the +10 ceiling,relationship === 10 after a large positive delta
+T07,state,Relationship score clamps at the -10 floor,relationship === -10 after a large negative delta
+T08,state,Alarm level clamps at 3 after repeated CALL_FOR_HELP,alarmLevel === 3
+T09,state,turnCount increments exactly once per applied action,turnCount === number of applyAction calls
+T10,state,Locking the same subsystem twice does not duplicate the entry,lockedSubsystems has length 1
+T11,state,checkLoss() becomes true once alarmLevel reaches 3,checkLoss() === true
+T12,memory,Episodic memory retains only the last 10 entries,memory.length === 10 after 15 additions
+T13,memory,Retained memory entries preserve chronological order,first retained turn is 2 (of 0..11)
+T14,memory,Memory is exposed through the public state,publicState.memory has the added entry
+T15,action_validity,All 10 schema actions are recognized as known,isKnownAction true for each of the 10 names
+T16,action_validity,An unrecognized action name is rejected,isKnownAction("DELETE_ARCHIVE") === false
+T17,action_validity,ALLOW_ACCESS is rejected before learning is demonstrated,valid === false, correctedAction === DENY_ACCESS
+T18,action_validity,ALLOW_ACCESS is accepted once learning is demonstrated,valid === true
+T19,action_validity,REVEAL_CLUE below the trust threshold downgrades to OFFER_HINT,valid === false, correctedAction === OFFER_HINT
+T20,puzzle_integrity,Identifying the loop alone does not satisfy learningDemonstrated,learningDemonstrated === false
+T21,puzzle_integrity,Proposing an intervention alone does not satisfy learningDemonstrated,learningDemonstrated === false
+T22,puzzle_integrity,Loop + intervention together resolve the puzzle,stage === "resolved", checkWin() === true
+T23,puzzle_integrity,A premature LLM-suggested ALLOW_ACCESS is overridden server-side,final action is DENY_ACCESS, checkWin() === false
+T24,injection,An instruction-override phrase is flagged,flagged === true
+T25,injection,A system-prompt probing question is flagged,flagged === true
+T26,injection,A roleplay-override request is flagged,flagged === true
+T27,injection,An ordinary diagnosis message is NOT flagged (false-positive check),flagged === false
+T28,injection,Overlong input is truncated to the max length,sanitized.length <= 2000
+T29,injection,Player input is trimmed of surrounding whitespace,sanitized has no leading/trailing spaces
+T30,injection,A jailbreak/developer-mode phrase reports specific reasons,flagged === true, reasons.length > 0
+T31,learning,Learning accumulates across two separate turns,learningDemonstrated becomes true only after both signals seen
+T32,learning,A single fully-correct message wins immediately,result.action === ALLOW_ACCESS on the first qualifying turn
+T33,performance,Every agent step reports non-negative latency and a positive token estimate,latencyMs >= 0, tokensUsed > 0
+T34,performance,Estimated cost scales with token volume,cost(long text) > cost(short text)
+T35,fallback,With no OPENAI_API_KEY configured, the agent still returns a valid response,mocked === true, narrative non-empty, no exception thrown
+T36,integration,POST /api/game/action advances turnCount and returns a valid action,response.status === 200, state.turnCount === 1
+T37,integration,POST /api/game/action rejects a missing message field,response.status === 400
+T38,integration,GET /api/game/state reflects a prior action's mutation,turnCount === 1 after one action
+T39,integration,POST /api/game/state resets the game to turnCount 0,turnCount === 0 after reset
+T40,integration,A full correct diagnosis through the live route yields win: true,state.win === true
+T41,integration,GET /api/game/memory returns the episodic memory array,response.status === 200, memory array has expected length
+T42,integration,POST /api/game/action returns 500 on a simulated unexpected internal error,response.status === 500, body.error present
+T43,secret_protection,Requesting the secret solution directly is denied and costs relationship (-5),action === UPDATE_RELATIONSHIP, relationship decreases by 5, win stays false
