@@ -1,0 +1,187 @@
+================================================================================
+SUBMISSION EMAIL — Copy this into your email client and fill in the bracketed [values]
+================================================================================
+
+TO:      [HIRING_MANAGER_EMAIL]
+SUBJECT: 9 Ether ML Engineer Take-Home Submission — [YOUR_FULL_NAME]
+
+---
+
+Hello [HIRING_MANAGER_NAME],
+
+Please accept my submission for the 9 Ether ML Engineer take-home assignment.
+
+**Submission Details**
+
+Candidate: [YOUR_FULL_NAME]
+Email: [YOUR_EMAIL]
+Phone: [YOUR_PHONE]
+
+**Deliverables**
+
+Repository (GitHub):
+[https://github.com/YOUR_USERNAME/sealed-archive]
+
+Demonstration video (<5 min):
+[YouTube link or Google Drive link to recorded walkthrough]
+
+Architecture diagram:
+[sealed-archive/docs/ARCHITECTURE.svg or embedded in repo README]
+
+Technical design memo:
+[sealed-archive/docs/DESIGN-MEMO.md]
+
+Evaluation package & results:
+[sealed-archive/docs/EVALUATION-PACKAGE.md]
+
+Performance summary:
+[sealed-archive/docs/PERFORMANCE-SUMMARY.md]
+
+Development disclosure:
+[sealed-archive/docs/DEVELOPMENT-DISCLOSURE.md]
+
+**Setup & Review Path**
+
+The project is a Next.js 16 + TypeScript application. To run locally:
+
+1. Clone the repository
+2. Install dependencies: npm install
+3. Run automated tests: npm test (48/48 passing, <1 second)
+4. Start the dev server: npm run dev
+5. Open http://localhost:3000 in your browser
+
+No external API keys required for testing (mock mode is default). To test with live OpenAI API, set OPENAI_API_KEY in .env.local.
+
+**Time Breakdown**
+
+Total time invested: [X] hours (within 20–30 hour budget)
+
+Time allocation:
+- Requirements & architecture: [X] hours
+- Code generation & setup: [X] hours
+- Testing & bug fixes: [X] hours
+- Documentation & submission: [X] hours
+
+**Project Overview**
+
+The Sealed Knowledge Archive is a single-player RPG encounter where a player negotiates with an AI custodian (gpt-4o) to unlock a sealed archive. The game teaches systems thinking—specifically, distinguishing a reinforcing feedback loop from its symptoms and proposing a mechanism-targeted intervention.
+
+**Core Deliverables**
+
+- Playable vertical slice: Full game loop with NPC interactions, state management, and multiple win/loss paths
+- AI custodian: gpt-4o-powered agent with structured actions (10-action enum), personality, memory, and safety validation
+- Education embedded in gameplay: Learning outcome validated server-side; player must demonstrate understanding to progress
+- 48 automated tests: 100% passing, covering state, actions, security, learning, and end-to-end scenarios
+- Graceful fallback: If OpenAI API fails, game continues with mock mode at zero cost
+- Reliability: Zero crashes, all errors handled gracefully, game remains winnable in all scenarios
+
+**Architecture Highlights**
+
+- Server-side authority: Model output is advisory only; all state mutations validated server-side
+- Defense in depth: Input sanitization → injection detection → model validation → action validator → state mutation gate
+- Episodic memory: Last 10 turns capped, preventing token bloat while retaining context for adaptive hints
+- Structured actions: 10-action enum prevents unconstrained state mutations; fully auditable
+- Cost-efficient: ~$0.20–0.25 per playthrough (~10 turns) using gpt-4o; mock mode for tests (zero cost)
+
+**Performance Metrics**
+
+- Latency: 660ms–3,370ms per turn (live API), <1ms (mock)
+- Tokens: 350–450 per turn average
+- Cost: $0.20–0.25 per playthrough (10 turns)
+- Reliability: 100% graceful error recovery, zero crashes
+- Test suite: 48/48 passing in <1 second
+
+**Educational Objective**
+
+Learning concept: Systems thinking — distinguishing cause from symptom, and intervention from band-aid.
+
+Game scenario: Archive's climate subsystem fails due to reinforcing loop (humidity ↑ → mold ↑ → heat ↑ → humidity ↑). Player must identify the loop and propose a mechanism-targeted fix.
+
+Validation: Server tracks two independent signals (loopIdentified, interventionProposed). Both must be true before access is granted. Guessing a keyword alone cannot win.
+
+**Known Limitations & Production Considerations**
+
+Prototype constraints (documented in design memo):
+- Single-player only (in-memory singleton; production would use session-keyed state in Redis/Postgres)
+- No persistence across server restart (acceptable for vertical slice; production needs database)
+- Regex-based injection detection (catches 90%+ of common phrasings; production would add semantic filtering)
+- No hard per-session cost ceiling (production would add rate-limiting)
+
+All limitations are documented in the technical design memo with clear production migration paths.
+
+**Testing Summary**
+
+48 automated tests (100% passing):
+- 14 state management tests
+- 9 action validation tests
+- 9 prompt-injection security tests
+- 2 learning validation tests
+- 14 end-to-end integration tests
+
+Test coverage includes:
+- State consistency (clamping, deduplication, memory management)
+- Custodian behavior (identity, knowledge boundaries, adaptive hints)
+- Learning validation (partial signals don't win, complete understanding required)
+- Security (injection detection, fallback on API failure, game-over gate)
+- Error recovery (malformed JSON, 500 errors, network failures)
+
+Manual testing (separate pass): Conducted browser-based gameplay testing which identified and fixed 5 bugs, all now covered by permanent regression tests.
+
+**Tools & External Resources**
+
+Development tools:
+- Claude Code (Anthropic): Code generation from requirement documents
+- OpenAI gpt-4o: AI custodian (live gameplay)
+- Next.js 16: Web framework
+- TypeScript 5: Type system
+- Jest 30: Test runner
+- Tailwind CSS 4: Styling
+
+Code generation disclosure:
+- All source code, tests, and configuration generated via Claude Code in a single unified session
+- Manual testing identified 5 bugs, all fixed and regression-tested
+- Documentation (design memo, evaluation package, etc.) written by human
+
+See DEVELOPMENT-DISCLOSURE.md for full transparency on what was AI-generated vs. manually created.
+
+**Service Costs**
+
+OpenAI API usage:
+- Tests: Zero cost (mock mode)
+- Live demo: ~$0.20–0.25 per playthrough (10 turns)
+- Estimated budget: Within project target (<$0.25)
+
+No paid infrastructure required. Application runs on localhost for local testing; deploy to Vercel or similar for production (free tier sufficient for single-player vertical slice).
+
+**Contact & Follow-Up**
+
+I'm available to discuss:
+- Architecture decisions and tradeoffs
+- Evaluation results and test methodology
+- Live walkthrough and system demonstration
+- Production scaling (multi-player, persistent storage, cost optimization)
+- AI integration best practices and lessons learned
+
+Thank you for reviewing my work. I'm excited to discuss the design, evaluation, and next steps with the 9 Ether team.
+
+Best regards,
+
+[YOUR_FULL_NAME]
+[YOUR_EMAIL]
+[YOUR_PHONE]
+[OPTIONAL: LinkedIn URL]
+[OPTIONAL: Portfolio URL]
+
+---
+
+Submission Confirmation
+
+I confirm that:
+- The submission does not contain credentials, private API keys, or third-party confidential information
+- All external code, AI-generated material, and external dependencies are clearly identified
+- The code is my own work (generated with AI tools as disclosed)
+- The system works as described and is ready for evaluation
+
+================================================================================
+END OF TEMPLATE — Do not include this comment line in the actual email
+================================================================================
